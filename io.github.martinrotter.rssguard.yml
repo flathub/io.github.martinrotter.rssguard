@@ -19,6 +19,9 @@ finish-args:
   - --talk-name=org.kde.StatusNotifierWatcher
   - --talk-name=org.freedesktop.Notifications
 
+cleanup:
+  - /share/man
+  - '*.la'
 cleanup-commands:
   - /app/cleanup-BaseApp.sh
 
@@ -41,9 +44,6 @@ modules:
           project-id: 5348
           stable-only: true
           url-template: https://github.com/mpv-player/mpv/archive/refs/tags/v$version.tar.gz
-    cleanup:
-      - /include
-      - /lib/pkgconfig
     modules:
       - shared-modules/luajit/luajit.json
 
@@ -51,9 +51,6 @@ modules:
         buildsystem: meson
         config-opts:
           - -Ddemos=false
-        cleanup:
-          - /include
-          - /lib/pkgconfig
         sources:
           - type: git
             url: https://github.com/haasn/libplacebo.git
@@ -75,10 +72,6 @@ modules:
               project-id: 1560
               stable-only: true
               url-template: https://github.com/libass/libass/releases/download/$version/libass-$version.tar.xz
-        cleanup:
-          - /include
-          - /lib/*.la
-          - /lib/pkgconfig
 
       - name: libXpresent
         config-opts:
@@ -92,11 +85,6 @@ modules:
               project-id: 17166
               stable-only: true
               url-template: https://xorg.freedesktop.org/archive/individual/lib/libXpresent-$version.tar.xz
-        cleanup:
-          - /include
-          - /lib/*.la
-          - /lib/pkgconfig
-          - /share/man
 
   - name: yt-dlp
     no-autogen: true
@@ -155,10 +143,6 @@ modules:
           project-id: 4149
           stable-only: true
           url-template: https://download.kde.org/unstable/qxmpp/qxmpp-$version.tar.xz
-    cleanup:
-      - /include
-      - /lib/cmake
-      - /lib/pkgconfig
 
   - name: rssguard
     buildsystem: cmake-ninja
@@ -181,5 +165,3 @@ modules:
           project-id: 19046
           stable-only: true
           url-template: https://github.com/martinrotter/rssguard/releases/download/$version/rssguard-$version-src.tar.gz
-    cleanup:
-      - /include
